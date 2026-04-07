@@ -1,0 +1,49 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "github>gradle/renovate-agent//presets/dv.json5"
+  ],
+  enabledManagers: ["custom.regex"],
+  packageRules: [
+    // Auto-merge minor and patch
+    {
+      matchUpdateTypes: ["minor", "patch"],
+      automerge: true,
+      automergeType: "pr"
+    }
+  ],
+  customManagers: [
+    {
+      customType: "regex",
+      description: "Develocity Gradle Plugin version in Gradle template",
+      fileMatch: ["^src/gradle/develocity-gradle\\.template\\.yml$"],
+      matchStrings: ["gradlePluginVersion:[\\s\\S]*?default:\\s*'(?<currentValue>[^']+)'"],
+      depNameTemplate: "com.gradle:develocity-gradle-plugin",
+      datasourceTemplate: "maven"
+    },
+    {
+      customType: "regex",
+      description: "CCUD Gradle Plugin version in Gradle template",
+      fileMatch: ["^src/gradle/develocity-gradle\\.template\\.yml$"],
+      matchStrings: ["ccudPluginVersion:[\\s\\S]*?default:\\s*'(?<currentValue>[^']+)'"],
+      depNameTemplate: "com.gradle:common-custom-user-data-gradle-plugin",
+      datasourceTemplate: "maven"
+    },
+    {
+      customType: "regex",
+      description: "Develocity Maven Extension version in Maven template",
+      fileMatch: ["^develocity-maven\\.yml$"],
+      matchStrings: ["mavenExtensionVersion:[\\s\\S]*?default:\\s*'(?<currentValue>[^']+)'"],
+      depNameTemplate: "com.gradle:develocity-maven-extension",
+      datasourceTemplate: "maven"
+    },
+    {
+      customType: "regex",
+      description: "CCUD Maven Extension version in Maven template",
+      fileMatch: ["^develocity-maven\\.yml$"],
+      matchStrings: ["ccudMavenExtensionVersion:[\\s\\S]*?default:\\s*'(?<currentValue>[^']+)'"],
+      depNameTemplate: "com.gradle:common-custom-user-data-maven-extension",
+      datasourceTemplate: "maven"
+    }
+  ]
+}
